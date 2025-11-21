@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mini IG</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/new-post">
+        Nuevo
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-refresher slot="fixed" (ionRefresh)="loadPosts()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-spinner
+    *ngIf="loading"
+    name="crescent"
+    style="margin: 16px auto; display: block;">
+  </ion-spinner>
+
+  <ion-list *ngIf="posts.length > 0; else noPosts">
+    <ion-item *ngFor="let post of posts">
+      <ion-avatar slot="start">
+        <!-- avatar calculado en el TS -->
+        <img [src]="post._avatarUrl" />
+      </ion-avatar>
+
+      <ion-label>
+        <h2>{{ post.user?.name || 'Usuario' }}</h2>
+        <p>{{ post.caption }}</p>
+
+        <!-- imagen del post calculada en el TS -->
+        <img
+          *ngIf="post._imageUrl"
+          [src]="post._imageUrl"
+          style="width: 100%; margin-top: 8px; border-radius: 8px;"
+        >
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #noPosts>
+    <ion-text class="ion-padding">
+      No hay posts todavía.
+    </ion-text>
+  </ng-template>
+
+</ion-content>
